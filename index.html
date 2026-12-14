@@ -42,6 +42,25 @@
       home.appendChild(el("p", "section-label", categories.length ? "More" : "Recipes"));
       home.appendChild(recipeList(other));
     }
+
+    // Kitchen tools
+    var toolsLabel = el("a", "section-label", "Kitchen Tools");
+    toolsLabel.href = "/convert";
+    home.appendChild(toolsLabel);
+    var tools = el("ul", "recipe-list");
+    var li = el("li");
+    var a = el("a");
+    a.href = "/convert";
+    var badge = el("div", "thumb placeholder");
+    badge.innerHTML = recipeIcon("scale");
+    a.appendChild(badge);
+    var info = el("div", "info");
+    info.appendChild(el("div", "title", "Conversions"));
+    info.appendChild(el("div", "sub", "Cups, grams, spoons, oven temps"));
+    a.appendChild(info);
+    li.appendChild(a);
+    tools.appendChild(li);
+    home.appendChild(tools);
   </script>
 </body>
 </html>

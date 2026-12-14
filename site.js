@@ -81,7 +81,13 @@ var RECIPE_ICONS = {
   jar:
     '<rect x="15" y="6" width="18" height="6" rx="1.5"/>' +
     '<path d="M14 12h20v26a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/>' +
-    '<rect x="18" y="22" width="12" height="9" rx="1"/>'
+    '<rect x="18" y="22" width="12" height="9" rx="1"/>',
+  scale:
+    '<path d="M8 10h32"/>' +
+    '<path d="M24 10v6"/>' +
+    '<path d="M11 16h26l3 24H8z"/>' +
+    '<circle cx="24" cy="29" r="6"/>' +
+    '<path d="M24 29l3-3"/>'
 };
 
 function recipeIcon(name, className) {
