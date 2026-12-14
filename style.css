@@ -1,0 +1,275 @@
+@font-face { font-family: "Playfair Display"; font-weight: 600; font-display: swap; src: url("/fonts/playfair-display-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Prata"; font-weight: 400; font-display: swap; src: url("/fonts/prata-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lora"; font-weight: 400; font-display: swap; src: url("/fonts/lora-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 400; font-display: swap; src: url("/fonts/montserrat-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; font-display: swap; src: url("/fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --plum: #4d3648;
+  --gold: #b8925a;
+  --paper: #ecedeb;
+  --ink: #2f2f2f;
+  --soft: #555;
+  --rule: #2f2f2f;
+  --done: #a9a9a6;
+  --frame: #3d2a22;
+  --display: "Playfair Display", Georgia, serif;
+  --title: "Prata", Georgia, serif;
+  --body: "Lora", Georgia, serif;
+  --sans: "Montserrat", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+img { max-width: 100%; display: block; }
+
+/* ---------- Masthead ---------- */
+.masthead {
+  background: var(--plum);
+  color: var(--gold);
+  text-align: center;
+  padding: 36px 20px 32px;
+}
+
+.masthead a { color: inherit; text-decoration: none; display: block; }
+
+.masthead .icon { width: 64px; height: auto; margin: 0 auto 10px; }
+
+.masthead .name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(30px, 8.5vw, 64px);
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.masthead .tagline {
+  font-family: var(--sans);
+  font-size: clamp(11px, 3vw, 15px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 14px 0 0;
+}
+
+/* Smaller masthead on recipe pages */
+.masthead.small { padding: 18px 20px 16px; }
+.masthead.small .icon { width: 40px; margin-bottom: 6px; }
+.masthead.small .name { font-size: clamp(20px, 5.6vw, 30px); }
+.masthead.small .tagline { display: none; }
+
+/* ---------- Recipe ---------- */
+.recipe {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px 22px 56px;
+}
+
+.recipe h1 {
+  font-family: var(--title);
+  font-weight: 400;
+  font-size: clamp(32px, 8vw, 46px);
+  line-height: 1.15;
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.recipe .meta {
+  font-family: var(--title);
+  text-transform: uppercase;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin: 14px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+}
+
+.recipe h2 {
+  font-family: var(--title);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 36px 0 12px;
+}
+
+.recipe h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--plum);
+  margin: 18px 0 4px;
+}
+
+.hint {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--soft);
+  margin: -6px 0 10px;
+}
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.check-list li {
+  color: var(--soft);
+  padding: 5px 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: color 0.15s;
+}
+
+.check-list li.done {
+  color: var(--done);
+  text-decoration: line-through;
+}
+
+.steps { counter-reset: step; }
+
+.steps li {
+  position: relative;
+  padding-left: 34px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step) ".";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 26px;
+  text-align: right;
+}
+
+/* Framed photo, echoing the brown block behind the photo in the book */
+.framed {
+  position: relative;
+  margin: 32px auto 0;
+  max-width: 300px;
+  padding: 14px 14px 46px 14px;
+  background: var(--frame);
+  border-radius: 14px;
+}
+
+.framed img {
+  width: 100%;
+  border-radius: 24px 24px 24px 24px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.awake {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--soft);
+  text-align: center;
+  margin: 48px 0 0;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--plum);
+  margin-top: 16px;
+}
+
+/* Two columns on a tablet or computer, like the book's layout */
+@media (min-width: 760px) {
+  .columns {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 48px;
+  }
+  .framed { margin: 28px 0 0; }
+}
+
+/* ---------- Home page ---------- */
+.home {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+.home .section-label {
+  font-family: var(--title);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.recipe-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 600px) {
+  .recipe-list { grid-template-columns: 1fr 1fr; }
+}
+
+.recipe-list a {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  background: #f6f6f4;
+}
+
+.recipe-list .thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 15%;
+  background: var(--plum);
+}
+
+.recipe-list .info { padding: 14px 16px 16px; }
+
+.recipe-list .title {
+  font-family: var(--title);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.recipe-list .sub {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-top: 6px;
+}
+
+.empty { color: var(--soft); }

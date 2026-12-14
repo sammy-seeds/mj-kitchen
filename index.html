@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4d3648">
+  <title>Recipes</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="home">
+    <p class="section-label">Recipes</p>
+    <ul class="recipe-list" id="list"></ul>
+  </main>
+
+  <script src="/recipes.js"></script>
+  <script src="/site.js"></script>
+  <script>
+    renderMasthead(false);
+    document.title = window.SITE_NAME || "Recipes";
+
+    var list = document.getElementById("list");
+    var recipes = (window.RECIPES || []).slice().sort(function (a, b) {
+      return a.title.localeCompare(b.title);
+    });
+
+    if (recipes.length === 0) {
+      list.replaceWith(el("p", "empty", "No recipes yet."));
+    }
+
+    recipes.forEach(function (r) {
+      var li = el("li");
+      var a = el("a");
+      a.href = "/r/" + r.slug;
+
+      var pic = r.photo;
+      if (pic) {
+        var img = el("img", "thumb");
+        img.src = pic;
+        img.alt = "";
+        img.loading = "lazy";
+        a.appendChild(img);
+      }
+
+      var info = el("div", "info");
+      info.appendChild(el("div", "title", r.title));
+      var bits = [r.serves, r.time].filter(Boolean);
+      if (bits.length) info.appendChild(el("div", "sub", bits.join("  ·  ")));
+      a.appendChild(info);
+
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>
