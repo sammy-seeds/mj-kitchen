@@ -79,6 +79,9 @@
       document.title = recipe.title + " · " + siteName;
 
       var main = el("main", "recipe");
+      var badge = el("div", "title-icon");
+      badge.innerHTML = recipeIcon(recipe.icon);
+      main.appendChild(badge);
       main.appendChild(el("h1", null, recipe.title));
 
       var bits = [recipe.serves, recipe.time].filter(Boolean);
@@ -94,14 +97,6 @@
       left.appendChild(el("h2", null, "Ingredients"));
       left.appendChild(el("p", "hint", "Tap to cross things off"));
       left.appendChild(checkList(recipe.ingredients || [], "i", false));
-      if (recipe.photo) {
-        var frame = el("div", "framed");
-        var pimg = el("img");
-        pimg.src = recipe.photo;
-        pimg.alt = recipe.title;
-        frame.appendChild(pimg);
-        left.appendChild(frame);
-      }
       cols.appendChild(left);
 
       var right = el("div");

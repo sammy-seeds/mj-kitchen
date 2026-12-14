@@ -8,7 +8,8 @@
 //   title: "Lasagna",
 //   serves: "8 servings",
 //   time: "1 hour 30 minutes",
-//   photo: "/photos/lasagna.jpg",       // framed photo next to ingredients
+//   icon: "bowl",                       // sandwich, shell, drumstick, focaccia, leek,
+//                                       // bowl, mushroom, bagel, hoagie, cherries
 //   ingredients: [
 //     "## Sauce",                       // a line starting with ## is a small heading
 //     "1 lb ground beef"
@@ -26,10 +27,10 @@ window.SITE_NAME = "From Sam's Kitchen";
 window.RECIPES = [
   {
     slug: "portobello",
+    icon: "sandwich",
     title: "Portobello Sandwich",
     serves: "2 servings",
     time: "1 hour 30 minutes",
-    photo: "/photos/portobello-mj.jpg",
     ingredients: [
       "4 large portobello caps",
       "¼ cup balsamic vinegar",
@@ -63,10 +64,10 @@ window.RECIPES = [
 
   {
     slug: "scallops",
+    icon: "shell",
     title: "Charisse's “Scallops”",
     serves: "2 to 4 servings",
     time: "30 minutes",
-    photo: "/photos/scallops.jpg",
     ingredients: [
       "6 large king oyster mushrooms, sliced 1-inch thick",
       "1 cup vegetable broth, hot",
@@ -97,6 +98,7 @@ window.RECIPES = [
 
   {
     slug: "gochujang-chicken",
+    icon: "drumstick",
     title: "Gochujang Chicken Marinade",
     ingredients: [
       "1 garlic clove, minced",
@@ -111,10 +113,10 @@ window.RECIPES = [
 
   {
     slug: "focaccia",
+    icon: "focaccia",
     title: "No-Fuss Focaccia",
     serves: "One 9x13\" loaf",
     time: "1 hour 30 minutes",
-    photo: "/photos/focaccia.jpg",
     ingredients: [
       "60g olive oil, divided",
       "340g water, warm",
@@ -137,6 +139,7 @@ window.RECIPES = [
 
   {
     slug: "leek-chicken",
+    icon: "leek",
     title: "Leek, Potato & Butter Bean Chicken",
     serves: "1 serving",
     ingredients: [
@@ -181,6 +184,7 @@ window.RECIPES = [
 
   {
     slug: "gochujang-bowls",
+    icon: "bowl",
     title: "Creamy Gochujang Brothy Rice Bowls + Crispy Miso Sesame Beef",
     serves: "4 servings",
     ingredients: [
@@ -214,6 +218,7 @@ window.RECIPES = [
 
   {
     slug: "orzo-risotto",
+    icon: "mushroom",
     title: "30 Minute Mushroom Orzo Risotto",
     serves: "6 servings",
     time: "30 minutes",
@@ -241,6 +246,7 @@ window.RECIPES = [
 
   {
     slug: "bagels",
+    icon: "bagel",
     title: "New York Style Bagels",
     serves: "8 bagels",
     time: "2 hours 55 minutes",
@@ -295,6 +301,7 @@ window.RECIPES = [
 
   {
     slug: "hoagie-rolls",
+    icon: "hoagie",
     title: "Best Super Soft and Chewy Hoagie Rolls",
     serves: "6 servings",
     time: "2 hours 25 minutes",
@@ -326,6 +333,7 @@ window.RECIPES = [
 
   {
     slug: "cherry-chutney",
+    icon: "cherries",
     title: "Cherry Chutney",
     ingredients: [
       "¼ cup balsamic vinegar",

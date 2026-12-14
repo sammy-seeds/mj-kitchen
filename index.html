@@ -33,18 +33,9 @@
       var a = el("a");
       a.href = "/r/" + r.slug;
 
-      var pic = r.photo;
-      if (pic) {
-        var img = el("img", "thumb");
-        img.src = pic;
-        img.alt = "";
-        img.loading = "lazy";
-        a.appendChild(img);
-      } else {
-        var ph = el("div", "thumb placeholder");
-        ph.innerHTML = ICON_SVG;
-        a.appendChild(ph);
-      }
+      var badge = el("div", "thumb placeholder");
+      badge.innerHTML = recipeIcon(r.icon);
+      a.appendChild(badge);
 
       var info = el("div", "info");
       info.appendChild(el("div", "title", r.title));
