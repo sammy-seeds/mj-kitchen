@@ -19,7 +19,6 @@
 // },
 
 window.SITE_NAME = "From Sam's Kitchen";
-window.SITE_TAGLINE = "Where good food meets loud opinions";
 
 window.RECIPES = [
   {
