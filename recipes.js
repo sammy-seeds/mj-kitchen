@@ -6,6 +6,7 @@
 // {
 //   slug: "lasagna",                    // end of the magnet link: /r/lasagna
 //   title: "Lasagna",
+//   category: "dinners",                // one of the CATEGORIES slugs below
 //   serves: "8 servings",
 //   time: "1 hour 30 minutes",
 //   icon: "bowl",                       // sandwich, shell, drumstick, focaccia, leek,
@@ -24,9 +25,17 @@
 
 window.SITE_NAME = "From Sam's Kitchen";
 
+// Each category gets its own magnet: /c/breads, /c/dinners, /c/sauces
+window.CATEGORIES = [
+  { slug: "breads",  title: "Breads",             icon: "wheat" },
+  { slug: "dinners", title: "Dinners",            icon: "cloche" },
+  { slug: "sauces",  title: "Sauces & Marinades", icon: "jar" }
+];
+
 window.RECIPES = [
   {
     slug: "portobello",
+    category: "dinners",
     icon: "sandwich",
     title: "Portobello Sandwich",
     serves: "2 servings",
@@ -64,6 +73,7 @@ window.RECIPES = [
 
   {
     slug: "scallops",
+    category: "dinners",
     icon: "shell",
     title: "Charisse's “Scallops”",
     serves: "2 to 4 servings",
@@ -98,6 +108,7 @@ window.RECIPES = [
 
   {
     slug: "gochujang-chicken",
+    category: "sauces",
     icon: "drumstick",
     title: "Gochujang Chicken Marinade",
     ingredients: [
@@ -113,6 +124,7 @@ window.RECIPES = [
 
   {
     slug: "focaccia",
+    category: "breads",
     icon: "focaccia",
     title: "No-Fuss Focaccia",
     serves: "One 9x13\" loaf",
@@ -139,6 +151,7 @@ window.RECIPES = [
 
   {
     slug: "leek-chicken",
+    category: "dinners",
     icon: "leek",
     title: "Leek, Potato & Butter Bean Chicken",
     serves: "1 serving",
@@ -184,6 +197,7 @@ window.RECIPES = [
 
   {
     slug: "gochujang-bowls",
+    category: "dinners",
     icon: "bowl",
     title: "Creamy Gochujang Brothy Rice Bowls + Crispy Miso Sesame Beef",
     serves: "4 servings",
@@ -218,6 +232,7 @@ window.RECIPES = [
 
   {
     slug: "orzo-risotto",
+    category: "dinners",
     icon: "mushroom",
     title: "30 Minute Mushroom Orzo Risotto",
     serves: "6 servings",
@@ -246,6 +261,7 @@ window.RECIPES = [
 
   {
     slug: "bagels",
+    category: "breads",
     icon: "bagel",
     title: "New York Style Bagels",
     serves: "8 bagels",
@@ -301,6 +317,7 @@ window.RECIPES = [
 
   {
     slug: "hoagie-rolls",
+    category: "breads",
     icon: "hoagie",
     title: "Best Super Soft and Chewy Hoagie Rolls",
     serves: "6 servings",
@@ -333,6 +350,7 @@ window.RECIPES = [
 
   {
     slug: "cherry-chutney",
+    category: "sauces",
     icon: "cherries",
     title: "Cherry Chutney",
     ingredients: [

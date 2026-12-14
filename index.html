@@ -8,10 +8,7 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main class="home">
-    <p class="section-label">Recipes</p>
-    <ul class="recipe-list" id="list"></ul>
-  </main>
+  <main class="home" id="home"></main>
 
   <script src="/recipes.js"></script>
   <script src="/site.js"></script>
@@ -19,33 +16,32 @@
     renderMasthead(false);
     document.title = window.SITE_NAME || "Recipes";
 
-    var list = document.getElementById("list");
-    var recipes = (window.RECIPES || []).slice().sort(function (a, b) {
-      return a.title.localeCompare(b.title);
-    });
+    var home = document.getElementById("home");
+    var recipes = window.RECIPES || [];
+    var categories = window.CATEGORIES || [];
 
     if (recipes.length === 0) {
-      list.replaceWith(el("p", "empty", "No recipes yet."));
+      home.appendChild(el("p", "empty", "No recipes yet."));
     }
 
-    recipes.forEach(function (r) {
-      var li = el("li");
-      var a = el("a");
-      a.href = "/r/" + r.slug;
-
-      var badge = el("div", "thumb placeholder");
-      badge.innerHTML = recipeIcon(r.icon);
-      a.appendChild(badge);
-
-      var info = el("div", "info");
-      info.appendChild(el("div", "title", r.title));
-      var bits = [r.serves, r.time].filter(Boolean);
-      if (bits.length) info.appendChild(el("div", "sub", bits.join("  ·  ")));
-      a.appendChild(info);
-
-      li.appendChild(a);
-      list.appendChild(li);
+    // One section per category, then anything without a category
+    var used = {};
+    categories.forEach(function (c) {
+      var inCat = recipes.filter(function (r) { return r.category === c.slug; });
+      if (!inCat.length) return;
+      inCat.forEach(function (r) { used[r.slug] = true; });
+      var label = el("a", "section-label");
+      label.href = "/c/" + c.slug;
+      label.textContent = c.title;
+      home.appendChild(label);
+      home.appendChild(recipeList(inCat));
     });
+
+    var other = recipes.filter(function (r) { return !used[r.slug]; });
+    if (other.length) {
+      home.appendChild(el("p", "section-label", categories.length ? "More" : "Recipes"));
+      home.appendChild(recipeList(other));
+    }
   </script>
 </body>
 </html>

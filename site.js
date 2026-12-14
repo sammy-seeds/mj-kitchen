@@ -64,13 +64,56 @@ var RECIPE_ICONS = {
   cherries:
     '<circle cx="14" cy="35" r="7"/><circle cx="33" cy="36" r="7"/>' +
     '<path d="M15 28Q18 16 28 8M32 29Q30 18 28 8"/>' +
-    '<path d="M28 8q9-3 13 4q-9 2-13-4z"/>'
+    '<path d="M28 8q9-3 13 4q-9 2-13-4z"/>',
+
+  // Category icons
+  wheat:
+    '<path d="M24 44V12"/>' +
+    '<path d="M24 12q-4-5 0-9q4 4 0 9z"/>' +
+    '<path d="M24 20q-8-1-9-8q8 0 9 8zM24 20q8-1 9-8q-8 0-9 8z"/>' +
+    '<path d="M24 28q-8-1-9-8q8 0 9 8zM24 28q8-1 9-8q-8 0-9 8z"/>' +
+    '<path d="M24 36q-8-1-9-8q8 0 9 8zM24 36q8-1 9-8q-8 0-9 8z"/>',
+  cloche:
+    '<path d="M5 36h38"/>' +
+    '<path d="M9 36a15 15 0 0 1 30 0"/>' +
+    '<path d="M24 21v-3"/><circle cx="24" cy="15.5" r="2.5"/>' +
+    '<path d="M15 29q2-4 6-5"/>',
+  jar:
+    '<rect x="15" y="6" width="18" height="6" rx="1.5"/>' +
+    '<path d="M14 12h20v26a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/>' +
+    '<rect x="18" y="22" width="12" height="9" rx="1"/>'
 };
 
 function recipeIcon(name, className) {
   var body = RECIPE_ICONS[name];
   if (!body) return ICON_SVG;
   return '<svg class="' + (className || "ricon") + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+}
+
+// A list of recipe links (icon, title, servings and time), sorted A to Z
+function recipeList(recipes) {
+  var ul = el("ul", "recipe-list");
+  recipes.slice().sort(function (a, b) {
+    return a.title.localeCompare(b.title);
+  }).forEach(function (r) {
+    var li = el("li");
+    var a = el("a");
+    a.href = "/r/" + r.slug;
+
+    var badge = el("div", "thumb placeholder");
+    badge.innerHTML = recipeIcon(r.icon);
+    a.appendChild(badge);
+
+    var info = el("div", "info");
+    info.appendChild(el("div", "title", r.title));
+    var bits = [r.serves, r.time].filter(Boolean);
+    if (bits.length) info.appendChild(el("div", "sub", bits.join("  ·  ")));
+    a.appendChild(info);
+
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+  return ul;
 }
 
 function renderMasthead(small) {
