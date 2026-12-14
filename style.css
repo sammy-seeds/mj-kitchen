@@ -164,6 +164,14 @@ img { max-width: 100%; display: block; }
   text-align: right;
 }
 
+.notes {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--soft);
+}
+
+.notes li { padding: 4px 0; }
+
 /* Framed photo, echoing the brown block behind the photo in the book */
 .framed {
   position: relative;
@@ -231,45 +239,52 @@ img { max-width: 100%; display: block; }
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-}
-
-@media (min-width: 600px) {
-  .recipe-list { grid-template-columns: 1fr 1fr; }
 }
 
 .recipe-list a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 16px;
   color: var(--ink);
   text-decoration: none;
-  background: #f6f6f4;
+  padding: 12px 0;
+  border-bottom: 1px solid #d9d8d5;
 }
 
 .recipe-list .thumb {
-  width: 100%;
-  aspect-ratio: 4 / 3;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
   object-fit: cover;
   object-position: center 15%;
   background: var(--plum);
 }
 
-.recipe-list .info { padding: 14px 16px 16px; }
+.recipe-list .placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+}
+
+.recipe-list .placeholder .icon { width: 70%; height: auto; margin: 0; opacity: 0.85; }
+
+.recipe-list .info { min-width: 0; }
 
 .recipe-list .title {
   font-family: var(--title);
-  font-size: 24px;
+  font-size: 21px;
   line-height: 1.2;
 }
 
 .recipe-list .sub {
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--soft);
-  margin-top: 6px;
+  margin-top: 5px;
 }
 
 .empty { color: var(--soft); }

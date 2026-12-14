@@ -40,6 +40,10 @@
         img.alt = "";
         img.loading = "lazy";
         a.appendChild(img);
+      } else {
+        var ph = el("div", "thumb placeholder");
+        ph.innerHTML = ICON_SVG;
+        a.appendChild(ph);
       }
 
       var info = el("div", "info");
