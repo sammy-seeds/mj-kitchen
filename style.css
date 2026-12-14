@@ -419,8 +419,6 @@ a.section-label {
   color: var(--gold);
 }
 
-.chip.frac { min-width: 0; font-size: 18px; padding: 9px 13px; }
-
 .seg { display: flex; gap: 8px; }
 .seg .chip { font-size: 20px; padding: 0 18px; border-radius: 12px; }
 
@@ -562,8 +560,6 @@ a.section-label {
 .convert .amount-row input { font-weight: 600; }
 
 /* Even grids so the buttons line up */
-#fracs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-#fracs .chip { min-width: 0; padding: 10px 0; font-size: 17px; }
 #units-vol, #units-wt { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 #units-vol .chip, #units-wt .chip { min-width: 0; padding: 12px 0; }
 .nowrap { white-space: nowrap; }

@@ -24,7 +24,7 @@
   var INGREDIENTS = window.INGREDIENTS || [];
 
   // ---------- State (remembered on this phone) ----------
-  var state = { whole: "", frac: 0, unit: "cup", ing: -1 };
+  var state = { unit: "cup", ing: -1 };
   try {
     var saved = JSON.parse(localStorage.getItem("fsk-convert") || "null");
     if (saved) {
@@ -192,22 +192,6 @@
     });
   }
 
-  function buildFracChips() {
-    var row = $("fracs");
-    [[1 / 8, "⅛"], [1 / 4, "¼"], [1 / 3, "⅓"], [1 / 2, "½"], [2 / 3, "⅔"], [3 / 4, "¾"]].forEach(function (pair) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip frac";
-      b.textContent = "+" + pair[1];
-      b.setAttribute("data-frac", pair[0]);
-      b.addEventListener("click", function () {
-        state.frac = Math.abs(state.frac - pair[0]) < 1e-9 ? 0 : pair[0];
-        render();
-      });
-      row.appendChild(b);
-    });
-  }
-
   function buildIngredientPicker() {
     var sel = $("ingredient");
     var none = document.createElement("option");
@@ -277,15 +261,12 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-unit]"), function (b) {
       b.classList.toggle("on", b.getAttribute("data-unit") === state.unit);
     });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-frac]"), function (b) {
-      b.classList.toggle("on", Math.abs(parseFloat(b.getAttribute("data-frac")) - state.frac) < 1e-9);
-    });
     $("ingredient").value = String(state.ing);
 
     var typed = parseAmount($("amount").value);
     var bad = isNaN(typed);
     $("amount").classList.toggle("bad", bad);
-    var amount = (bad ? 0 : typed) + state.frac;
+    var amount = bad ? 0 : typed;
 
     var unit = UNITS[state.unit];
     var ing = state.ing >= 0 ? INGREDIENTS[state.ing] : null;
@@ -427,14 +408,12 @@
 
   // ---------- Start ----------
   buildUnitChips();
-  buildFracChips();
   buildIngredientPicker();
   buildOvenTable();
 
   $("amount").addEventListener("input", render);
   $("clear").addEventListener("click", function () {
     $("amount").value = "";
-    state.frac = 0;
     render();
     $("amount").focus();
   });
