@@ -87,7 +87,80 @@ var RECIPE_ICONS = {
     '<path d="M24 10v6"/>' +
     '<path d="M11 16h26l3 24H8z"/>' +
     '<circle cx="24" cy="29" r="6"/>' +
-    '<path d="M24 29l3-3"/>'
+    '<path d="M24 29l3-3"/>',
+
+  // Icons from Charisse's site
+  egg:
+    '<path d="M24 7c8 0 11 5 14 9s7 11 1 17s-13 9-21 7S5 32 7 24s8-17 17-17z"/>' +
+    '<circle cx="23" cy="24" r="6.5"/>',
+  salad:
+    '<path d="M6 26h36a18 14 0 0 1-36 0z"/>' +
+    '<path d="M18 40h12"/>' +
+    '<path d="M13 26q-3-10 7-13q3 8-7 13zM23 26q-1-12 10-13q0 10-10 13zM31 26q3-8 11-7q-3 7-11 7z"/>',
+  leaf:
+    '<path d="M9 39C7 20 19 8 41 7c0 21-12 33-32 32z"/>' +
+    '<path d="M9 39L33 15"/>' +
+    '<path d="M17 31h9M17 31v-9M24 24h9M24 24v-9"/>',
+  cookie:
+    '<circle cx="24" cy="24" r="17"/>' +
+    '<circle cx="17" cy="18" r="2.2" fill="currentColor" stroke="none"/>' +
+    '<circle cx="29" cy="15" r="2.2" fill="currentColor" stroke="none"/>' +
+    '<circle cx="32" cy="28" r="2.2" fill="currentColor" stroke="none"/>' +
+    '<circle cx="18" cy="31" r="2.2" fill="currentColor" stroke="none"/>' +
+    '<circle cx="25" cy="24" r="1.6" fill="currentColor" stroke="none"/>',
+  brownie:
+    '<rect x="7" y="24" width="16" height="14" rx="2"/>' +
+    '<rect x="25" y="24" width="16" height="14" rx="2"/>' +
+    '<rect x="16" y="9" width="16" height="13" rx="2"/>' +
+    '<path d="M10 28l3 2l3-2l3 2M28 28l3 2l3-2l3 2M19 13l3 2l3-2l3 2"/>',
+  noodles:
+    '<path d="M6 26h36a18 14 0 0 1-36 0z"/>' +
+    '<path d="M18 40h12"/>' +
+    '<path d="M11 26q4-6 9-2t9-2"/>' +
+    '<path d="M33 26V12M29 4v7a4 4 0 0 0 8 0V4M33 4v6"/>',
+  tomato:
+    '<circle cx="24" cy="27" r="15"/>' +
+    '<path d="M24 12l-6-3M24 12l6-3M24 12l-8 3M24 12l8 3M24 12V5"/>',
+  corn:
+    '<path d="M24 5c6 0 8 9 8 19s-3 19-8 19s-8-9-8-19s2-19 8-19z"/>' +
+    '<path d="M17 15h14M16 23h16M16 31h16M18 38h12M24 7v35"/>' +
+    '<path d="M16 28c-6 2-9 8-9 15c6 0 10-4 12-8M32 28c6 2 9 8 9 15c-6 0-10-4-12-8"/>',
+  cheese:
+    '<path d="M6 36V23L34 11l8 12v13z"/>' +
+    '<path d="M6 23h36"/>' +
+    '<circle cx="15" cy="30" r="2.5"/><circle cx="31" cy="29" r="2"/><circle cx="26" cy="18" r="1.5"/>',
+  pot:
+    '<path d="M8 19h32v15a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z"/>' +
+    '<path d="M3 23h5M40 23h5M6 19h36"/>' +
+    '<path d="M18 14q-2-3 0-6M24 14q-2-3 0-6M30 14q-2-3 0-6"/>',
+  lemon:
+    '<path d="M5 26c3-9 11-14 19-14s16 5 19 14c-3 9-11 13-19 13S8 35 5 26z"/>' +
+    '<path d="M24 12q3-7 11-6q-3 7-11 6z"/>' +
+    '<path d="M14 24q2-4 6-5"/>',
+  pepper:
+    '<path d="M10 41c15-2 25-13 27-28c-6 0-9 4-11 10S18 35 10 41z"/>' +
+    '<path d="M37 13q0-5 4-8"/>' +
+    '<path d="M31 13q6-4 11 1"/>',
+  potato:
+    '<path d="M7 31c-2-9 7-19 19-21s18 2 16 11s-10 16-22 17S9 37 7 31z"/>' +
+    '<path d="M16 24l2 1M27 17l2-1M31 28l1 2M20 32h2"/>',
+  cucumber:
+    '<circle cx="16" cy="19" r="11"/><circle cx="16" cy="19" r="6.5"/>' +
+    '<circle cx="32" cy="31" r="11"/><circle cx="32" cy="31" r="6.5"/>',
+  toast:
+    '<path d="M11 41V23c-6-1-7-13 4-14h18c11 1 10 13 4 14v18z"/>' +
+    '<path d="M16 28q4-3 8 0t8 0"/>',
+  bottle:
+    '<path d="M20 4h8M21 4v8l-7 9v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V21l-7-9V4"/>' +
+    '<path d="M14 28h20"/>',
+  sprig:
+    '<path d="M24 44V10"/>' +
+    '<path d="M24 18q-10-1-11-10q10 1 11 10zM24 18q10-1 11-10q-10 1-11 10z"/>' +
+    '<path d="M24 31q-11-1-13-11q11 1 13 11zM24 31q11-1 13-11q-11 1-13 11z"/>',
+  heart:
+    '<path d="M24 40C11 31 6 23 6 17a9 9 0 0 1 18-4a9 9 0 0 1 18 4c0 6-5 14-18 23z"/>',
+
+  // Category icons
 };
 
 function recipeIcon(name, className) {
