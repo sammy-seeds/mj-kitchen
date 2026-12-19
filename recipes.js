@@ -584,41 +584,6 @@ window.RECIPES = [
   },
 
   {
-    "slug": "charisse-vegan-scallops",
-    "icon": "shell",
-    "category": "charisse",
-    "title": "Vegan Scallops with Garlic Butter Sauce",
-    "serves": "2 to 4 servings",
-    "time": "35 minutes, plus marinating",
-    "ingredients": [
-      "## Scallops",
-      "6 large king oyster mushrooms",
-      "1 cup vegetable broth, hot",
-      "2 tbsp white miso",
-      "1 tbsp soy sauce or tamari",
-      "1½ tsp seaweed or kelp granules",
-      "1 tbsp olive oil",
-      "## Lemon butter sauce",
-      "3 tbsp vegan butter (1 for searing, 2 for the sauce)",
-      "2 garlic cloves, minced",
-      "1 lemon, juiced",
-      "Sea salt and black pepper, to taste",
-      "2 tbsp fresh parsley, chopped"
-    ],
-    "steps": [
-      "Scrub the mushrooms, trim off the woody ends, and cut off the caps (save them for a stir-fry). Cut the stems into 1-inch rounds.",
-      "Whisk the hot broth, miso, soy sauce, kelp granules and olive oil until the miso dissolves. Add the mushrooms and marinate 15 minutes to 2 hours, or overnight for the most flavor.",
-      "Melt 1 tbsp vegan butter in a large skillet over medium-high heat. Pat the mushrooms dry, then sear them flat side down in batches, 6 to 8 minutes per side, until deeply browned. Keep them warm.",
-      "Wipe out the skillet if needed and melt the other 2 tbsp vegan butter. Add the garlic and stir about 1 minute until fragrant. Stir in the lemon juice and season with salt and pepper.",
-      "Arrange the scallops on a plate, pour the sauce over them, and sprinkle with parsley."
-    ],
-    "notes": [
-      "Great as an appetizer, or over pasta for dinner.",
-      "Leftover marinade keeps in the fridge for another batch."
-    ]
-  },
-
-  {
     "slug": "charisse-vodka-pasta",
     "icon": "tomato",
     "category": "charisse",
@@ -1001,40 +966,6 @@ window.RECIPES = [
     ],
     "notes": [
       "Serve it immediately, before the tomato makes the bread soggy."
-    ]
-  },
-
-  {
-    "slug": "charisse-focaccia",
-    "icon": "focaccia",
-    "category": "charisse",
-    "title": "No-Fuss Focaccia",
-    "serves": "One 9x13 pan",
-    "time": "1 hour 30 minutes",
-    "ingredients": [
-      "## Dough",
-      "5 tbsp (60 g) olive oil, divided",
-      "1½ cups (340 g) warm water",
-      "1¼ tsp (8 g) table salt",
-      "3½ cups (420 g) all-purpose flour",
-      "1 tbsp instant yeast",
-      "4 tsp pizza dough flavor (optional)",
-      "¼ cup cheddar cheese powder (optional)",
-      "## Topping",
-      "1 tbsp olive oil, for drizzling",
-      "Pizza seasoning or dried herbs (optional)"
-    ],
-    "steps": [
-      "Lightly grease a 9x13 pan with nonstick spray, then drizzle about 2 tbsp of the olive oil over it.",
-      "Weigh the flour, or spoon it into the cup and level it off. Add the other 3 tbsp olive oil and the rest of the dough ingredients, and beat on high speed with an electric mixer for 60 seconds.",
-      "Scrape the sticky dough into the pan, cover, and let it rise at room temperature for 60 minutes, until puffy.",
-      "While it rises, heat the oven to 375°F.",
-      "Poke the dough all over with your fingertip. Drizzle with olive oil and sprinkle with seasoning if you like.",
-      "Bake 25 to 30 minutes, until golden brown. Let it sit in the pan 5 minutes, then move it to a rack. Serve warm or at room temperature."
-    ],
-    "notes": [
-      "For a cheesy version, mix 1 cup diced or crumbled cheese into the dough after beating it.",
-      "For whole wheat, swap 1½ cups of the flour for 1½ cups (170 g) whole wheat flour."
     ]
   },
 
