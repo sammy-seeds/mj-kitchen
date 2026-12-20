@@ -668,9 +668,9 @@ window.RECIPES = [
   },
 
   {
-    "slug": "charisse-sweet-potatoes-tahini",
+    "slug": "sweet-potatoes-tahini",
     "icon": "potato",
-    "category": "charisse",
+    "category": "dinners",
     "title": "Sweet Potatoes with Tahini Butter Chickpeas",
     "serves": "4 servings",
     "time": "50 minutes",
