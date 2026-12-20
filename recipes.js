@@ -372,9 +372,9 @@ window.RECIPES = [
   // ---- Charisse's Recipes (from Recipes To The Moon & Back) ----
 
   {
-    "slug": "charisse-lemon-paprika-chicken",
+    "slug": "lemon-paprika-chicken",
     "icon": "drumstick",
-    "category": "charisse",
+    "category": "dinners",
     "title": "Lemon Paprika Chicken with Avocado & Feta",
     "serves": "4 servings",
     "time": "30 minutes, plus marinating",
